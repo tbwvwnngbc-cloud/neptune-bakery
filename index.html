@@ -1,13 +1,295 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Neptune Bakery</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>海王星 Bakery 點餐</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;
+}
+
+body{
+background:#F8FAFC;
+color:#333;
+padding:18px;
+}
+
+.container{
+max-width:700px;
+margin:auto;
+}
+
+h1{
+text-align:center;
+font-size:30px;
+color:#67B7D1;
+margin-top:20px;
+}
+
+.subtitle{
+text-align:center;
+color:#888;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+border-radius:18px;
+padding:18px;
+margin-bottom:18px;
+box-shadow:0 4px 12px rgba(0,0,0,.08);
+}
+
+.section-title{
+font-size:22px;
+font-weight:bold;
+margin-bottom:15px;
+color:#67B7D1;
+}
+
+.row{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:12px 0;
+border-bottom:1px solid #eee;
+}
+
+.item{
+font-size:17px;
+}
+
+.price{
+font-size:14px;
+color:#888;
+}
+
+.counter{
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+.btn{
+width:32px;
+height:32px;
+border:none;
+border-radius:50%;
+background:#67B7D1;
+color:white;
+font-size:20px;
+cursor:pointer;
+}
+
+.count{
+width:22px;
+text-align:center;
+font-weight:bold;
+}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin-top:8px;
+margin-bottom:18px;
+border-radius:10px;
+border:1px solid #ddd;
+font-size:16px;
+}
+
+.copyBtn{
+width:100%;
+background:#67B7D1;
+color:white;
+font-size:18px;
+padding:15px;
+border:none;
+border-radius:14px;
+margin-top:20px;
+}
+
+</style>
+
 </head>
-<body style="font-family:Arial;text-align:center;padding:60px;background:#f8f8f8;">
-    <h1>🩵 Neptune Bakery</h1>
-    <h2>海王星 Bakery</h2>
-    <p>網站建置中...</p>
-</body>
-</html>
+
+<body>
+
+<div class="container">
+
+<h1> 海王星 Bakery</h1>
+
+<div class="subtitle">
+線上預訂
+</div>
+
+<div class="card">
+
+<label>取貨日期</label>
+<input type="date" id="date">
+
+<label>取貨門市</label>
+
+<select id="store">
+
+<option>美豐店</option>
+
+</select>
+
+<label>備註</label>
+
+<textarea id="note" rows="4"></textarea>
+
+</div>
+<div class="card">
+
+<div class="section-title">
+司康
+</div>
+
+<div id="order"></div>
+
+</div>
+
+<script>
+
+const products=[
+
+["原味牛奶",50],
+["新鮮莓果",65],
+["燕麥蜂蜜肉桂",65],
+["蜂蜜伯爵茶",60],
+["梨山烏龍",60],
+["楓糖培根",65],
+["奶油啤酒",65],
+["奶酥蘭姆葡萄",60]
+
+];
+
+let html="";
+
+products.forEach((p,i)=>{
+
+html+=`
+
+<div class="row">
+
+<div>
+
+<div class="item">${p[0]}</div>
+
+<div class="price">$${p[1]}</div>
+
+</div>
+
+<div class="counter">
+
+<button class="btn" onclick="change(${i},-1)">-</button>
+
+<div class="count" id="c${i}">0</div>
+
+<button class="btn" onclick="change(${i},1)">+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("order").innerHTML=html;
+
+const qty=new Array(products.length).fill(0);
+
+function change(i,n){
+
+qty[i]+=n;
+
+if(qty[i]<0) qty[i]=0;
+
+document.getElementById("c"+i).innerHTML=qty[i];
+
+}
+    const bread=[
+
+["蕃茄咖哩麵包",70],
+["鹽可頌",40],
+["黑糖核桃肉桂捲",100],
+["湯種鮮乳吐司 半條",75],
+["湯種鮮乳吐司 整條",150],
+["鮮奶小餐包(單顆)",22],
+["鮮奶小餐包(5入)",100],
+["芥末籽脆腸捲",55],
+["野莓乳酪貝果",70],
+["青醬香蒜起司佛卡夏",50]
+
+];
+
+html=`
+
+<div class="card">
+
+<div class="section-title">
+ 麵包
+</div>
+
+<div id="bread"></div>
+
+</div>
+
+`;
+
+document.querySelector(".container").insertAdjacentHTML("beforeend",html);
+
+let breadHTML="";
+
+bread.forEach((p,i)=>{
+
+breadHTML+=`
+
+<div class="row">
+
+<div>
+
+<div class="item">${p[0]}</div>
+
+<div class="price">$${p[1]}</div>
+
+</div>
+
+<div class="counter">
+
+<button class="btn" onclick="breadChange(${i},-1)">-</button>
+
+<div class="count" id="b${i}">0</div>
+
+<button class="btn" onclick="breadChange(${i},1)">+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("bread").innerHTML=breadHTML;
+
+const breadQty=new Array(bread.length).fill(0);
+
+function breadChange(i,n){
+
+breadQty[i]+=n;
+
+if(breadQty[i]<0) breadQty[i]=0;
+
+document.getElementById("b"+i).innerHTML=breadQty[i];
+
+}
